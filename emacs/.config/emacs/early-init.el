@@ -21,6 +21,7 @@
 (blink-cursor-mode -1)
 (setq visible-cursor nil)
 (scroll-bar-mode -1)
+(menu-bar-mode -1)
 
 ;; Don't show unnecessary warnings
 (setq warning-minimum-level :error
