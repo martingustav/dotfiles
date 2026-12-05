@@ -1,0 +1,40 @@
+{
+    "position": "top",
+    "layer": "top",
+    "spacing": 8,
+    "height": 25,
+    "width": 800,
+
+    "modules-left":[
+	"niri/workspaces",
+	"niri/window"
+    ],
+
+    "niri/workspaces": {
+	"format": "{index}",
+	"all-outputs": false
+    },
+
+    "niri/window":{
+	"format": "{title:.40}"
+    },
+
+    "modules-right":[
+	"tray",
+	"battery",
+	"clock"
+    ],
+
+    "tray": {
+	"spacing": 10,
+	"icon-size": 20
+    },
+
+    "battery":{
+	"format":"/  bat {capacity}%  /"
+    },
+
+    "clock":{
+	"format":"{:%a, %b %d %H:%M}"
+    }
+}

@@ -1,0 +1,44 @@
+window#waybar {
+    background-color: rgba(16, 16, 16, 0.85); /* Semi-transparent dark blue/grey */
+    color: #D3C6AA;                           /* Default text/icon color */
+    font-family: "Gallant Raster Term", monospace;
+    font-size: 17px;
+}
+
+#taskbar button {
+    border: none;
+    box-shadow: none;
+    padding: 0 6px;
+    margin: 0;
+    min-height: 0;
+    color: #ffffff;
+    background-color: #494949;
+    border-radius: 0px;
+    min-width: 150px;
+}
+
+#taskbar button.active {
+    background-color: #797979;
+}
+
+#clock {
+    margin-right: 8px;
+}
+
+#workspaces button {
+    color: #909090;
+    padding: 0 5px;
+}
+
+#workspaces button.active {
+    color: #D3C6AA;
+}
+
+#workspaces button.urgent {
+    color: #f38ba8;
+}
+
+#tray, #tray image {
+    color: #ffffff;
+    margin-right: 6px;
+}

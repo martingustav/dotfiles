@@ -1,0 +1,10 @@
+profile docked {
+    output "Samsung Electric Company LS27B61x H4TW300091" enable mode 2560x1440 scale 1.1 position 0,0
+    output eDP-1 enable mode 1920x1080 scale 1.2 position 2327,0
+    exec ~/.config/kanshi/waybar.sh config-docked
+}
+
+profile mobile {
+    output eDP-1 enable mode 1920x1080 scale 1.2
+    exec ~/.config/kanshi/waybar.sh config
+}

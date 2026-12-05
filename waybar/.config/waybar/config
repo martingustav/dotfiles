@@ -1,0 +1,4 @@
+{
+    "include": ["~/.config/waybar/base.jsonc"],
+    "output": "eDP-1"
+}
