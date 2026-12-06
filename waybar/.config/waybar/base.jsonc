@@ -3,7 +3,7 @@
     "layer": "top",
     "spacing": 8,
     "height": 25,
-    "width": 800,
+    "width": 1000,
 
     "modules-left":[
 	"niri/workspaces",
