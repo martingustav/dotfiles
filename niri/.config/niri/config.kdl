@@ -177,7 +177,8 @@ binds {
         Mod+M hotkey-overlay-title="Run Application: Emacs (Client)" { spawn-sh "emacsclient -c -n"; }
         Mod+C hotkey-overlay-title="Run Application: Org capture" { spawn-sh "emacsclient -e '(prot-window-popup-org-capture)'"; }
         Mod+A hotkey-overlay-title="Run Application: Org agenda" { spawn-sh "emacsclient -e '(prot-window-popup-org-agenda)'"; }
-        Mod+N hotkey-overlay-title="Run Application: Firefox" { spawn-sh "firefox"; }
+        Mod+N hotkey-overlay-title="Run Application: qutebrowser" { spawn-sh "qutebrowser"; }
+        Mod+Shift+N hotkey-overlay-title="Run Application: Firefox" { spawn-sh "firefox"; }
         Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 
         // The allow-when-locked=true property makes them work even when the session is locked.
