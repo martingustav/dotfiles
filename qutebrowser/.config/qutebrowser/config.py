@@ -36,9 +36,6 @@ config.set('content.webrtc_ip_handling_policy', 'default-public-interface-only')
 config.set('content.cookies.accept', 'all')
 config.set('content.cookies.store', True)
 
-# Set a popular user-agent
-config.set('content.headers.user_agent', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.3')
-
 # Set a common accept_language header
 config.set('content.headers.accept_language', 'en-US,en;q=0.5')
 
