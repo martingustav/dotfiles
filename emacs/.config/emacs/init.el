@@ -454,10 +454,11 @@ needed to trigger automatic refresh before calling `package-install'."
   (global-diff-hl-mode)
   (add-hook 'magit-post-refresh-hook 'diff-hl-magit-post-refresh))
 
-;; Common File Types
+;; Common file types
 (use-package csv-mode)
 (use-package ini-mode)
 (use-package rasi-mode)
+(use-package kdl-mode)
 
 ;; Markdown
 ;; Prefer the built-in tree-sitter mode; if it's missing or its setup
