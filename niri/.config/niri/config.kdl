@@ -1,3 +1,7 @@
+environment {
+        QT_QPA_PLATFORMTHEME "kde"
+}
+
 // Input device configuration.
 // https://niri-wm.github.io/niri/Configuration:-Input
 input {
