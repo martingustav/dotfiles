@@ -153,6 +153,20 @@ window-rule {
         match is-floating=false
         opacity 0.95
 }
+
+window-rule {
+        match is-floating=true
+        border {
+                off
+        }
+
+        focus-ring {
+                off
+        }
+
+        shadow {
+                off
+        }
 }
 
 binds {
