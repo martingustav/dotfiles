@@ -14,6 +14,8 @@ I use KDE Plasma alongside niri.
 - Output manager: kanshi
 - Key remapping daemon: keyd
 
+![niri setup](niri.png)
+
 # Manual fixes and setup notes (niri + Plasma on Fedora, ThinkPad T14)
 
 Things that are not captured by the dotfiles themselves and had to be
