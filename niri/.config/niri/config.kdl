@@ -150,7 +150,9 @@ window-rule {
 
 // Make all windows 0.95 opacity
 window-rule {
-    opacity 0.95
+        match is-floating=false
+        opacity 0.95
+}
 }
 
 binds {
