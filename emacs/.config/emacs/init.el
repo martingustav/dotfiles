@@ -720,37 +720,37 @@ own selection behavior (`thrifty' deliberately doesn't select)."
 ;; Linux; Windows needs real installed font family names instead.
 ;; Under the daemon, init runs with no GUI frame, so `find-font' fails;
 ;; defer until a graphical frame exists.
-(defun my/setup-fonts ()
-  "Set default, fixed-pitch and variable-pitch fonts."
-  (when (display-graphic-p)
-    (my/safely "fonts"
-      (let ((mono-spaced-font
-	     (cond
-	      ((eq system-type 'windows-nt)
-	       (cond
-		((find-font (font-spec :name "Noto Sans Mono")) "Noto Sans Mono")
-		((find-font (font-spec :name "Cascadia Code")) "Cascadia Code")
-		(t "Courier New")))
-	      (t "monospace")))
-	    (proportionately-spaced-font
-	     (cond
-	      ((eq system-type 'windows-nt)
-	       (cond
-		((find-font (font-spec :name "Noto Sans")) "Noto Sans")
-		((find-font (font-spec :name "Segoe UI")) "Segoe UI")
-		(t "Arial")))
-	      (t "sans"))))
-	(set-face-attribute 'default nil
-			    :family mono-spaced-font :height 115)
-	(set-face-attribute 'fixed-pitch nil
-			    :family mono-spaced-font :height 1.15)
-	(set-face-attribute 'variable-pitch nil
-			    :family proportionately-spaced-font :height 1.1)))
-    ;; Only needs to run once per daemon session
-    (remove-hook 'server-after-make-frame-hook #'my/setup-fonts)))
+(defun my/setup-fonts (&optional frame)
+  "Set default, fixed-pitch and variable-pitch fonts for FRAME."
+  (let ((frame (or frame (selected-frame))))
+    (when (display-graphic-p frame)
+      (with-selected-frame frame
+	(my/safely "fonts"
+	  (let ((mono-spaced-font
+		 (cond
+		  ((eq system-type 'windows-nt)
+		   (cond
+		    ((find-font (font-spec :name "Noto Sans Mono")) "Noto Sans Mono")
+		    ((find-font (font-spec :name "Cascadia Code")) "Cascadia Code")
+		    (t "Courier New")))
+		  (t "monospace")))
+		(proportionately-spaced-font
+		 (cond
+		  ((eq system-type 'windows-nt)
+		   (cond
+		    ((find-font (font-spec :name "Noto Sans")) "Noto Sans")
+		    ((find-font (font-spec :name "Segoe UI")) "Segoe UI")
+		    (t "Arial")))
+		  (t "sans"))))
+	    (set-face-attribute 'default nil
+				:family mono-spaced-font :height 115)
+	    (set-face-attribute 'fixed-pitch nil
+				:family mono-spaced-font :height 1.15)
+	    (set-face-attribute 'variable-pitch nil
+				:family proportionately-spaced-font :height 1.1)))))))
 
 (if (daemonp)
-    (add-hook 'server-after-make-frame-hook #'my/setup-fonts)
+    (add-hook 'after-make-frame-functions #'my/setup-fonts)
   (my/setup-fonts))
 
 (defun my/disable-all-themes ()
