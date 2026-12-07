@@ -358,6 +358,8 @@ needed to trigger automatic refresh before calling `package-install'."
 
 (setq rectangle-preview t)
 
+(keymap-global-set "C-c j" 'delete-indentation)
+
 ;;; Keybindings
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
