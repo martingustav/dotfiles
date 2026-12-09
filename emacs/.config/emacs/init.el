@@ -409,7 +409,7 @@ needed to trigger automatic refresh before calling `package-install'."
 (my/safely "viper word navigation"
   (require 'viper-cmd)
   (global-set-key (kbd "M-F") 'viper-forward-word)
-  (global-set-key (kbd "M-B") 'viper-backward-word))
+  (global-set-key (kbd "M-B") 'backward-to-word))
 
 (keymap-global-set "M-o" 'other-window)
 
