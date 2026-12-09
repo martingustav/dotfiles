@@ -448,7 +448,11 @@ needed to trigger automatic refresh before calling `package-install'."
   (magit-display-buffer-function
    #'magit-display-buffer-same-window-except-diff-v1)
   :bind
-  ("C-c g" . magit-status))
+  ("C-c g" . magit-status)
+  :config
+  (setq magit-git-executable "C:/Program Files/Git/mingw64/bin/git.exe") ; skips the cmd\git.exe wrapper
+  (setq w32-pipe-read-delay 0
+	w32-pipe-buffer-size (* 64 1024)))
 
 ;; Show Git diff in margin
 (use-package diff-hl
