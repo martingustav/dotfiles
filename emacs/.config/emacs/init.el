@@ -326,6 +326,7 @@ needed to trigger automatic refresh before calling `package-install'."
 (add-hook 'before-save-hook 'whitespace-cleanup)
 
 (set-language-environment "UTF-8")
+(prefer-coding-system 'utf-8)
 
 ;; Automatic line breaking
 (add-hook 'text-mode-hook 'turn-on-auto-fill)
