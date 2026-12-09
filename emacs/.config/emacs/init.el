@@ -886,7 +886,8 @@ own selection behavior (`thrifty' deliberately doesn't select)."
 	org-M-RET-may-split-line '((default . nil))
 	org-insert-heading-respect-content t
 	org-log-done 'time
-	org-log-into-drawer t)
+	org-log-into-drawer t
+	org-enforce-todo-dependencies t)
 
   ;; No `noerror' on this one, so a missing file would otherwise
   ;; abort the rest of the org config
