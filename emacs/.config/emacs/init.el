@@ -936,13 +936,6 @@ own selection behavior (`thrifty' deliberately doesn't select)."
 	org-agenda-skip-deadline-if-done t
 	org-agenda-skip-scheduled-if-done t
 	org-agenda-todo-list-sublevels t
-	;; directory-files errors if the directory doesn't exist
-	;; (e.g. on a fresh machine)
-	org-agenda-files
-	(when (file-directory-p org-directory)
-	  (seq-remove
-	   (lambda (f) (string= (file-name-nondirectory f) "arkiv.org"))
-	   (directory-files org-directory t "\\.org\\'")))
 
 	;; Time grid settings
 	org-agenda-time-grid
@@ -952,13 +945,48 @@ own selection behavior (`thrifty' deliberately doesn't select)."
 	  "------------")
 	org-agenda-current-time-string "← now")
 
+  ;; Agenda files: every .org file in org-directory, plus (recursively)
+  ;; every .org file in `my/org-agenda-extra-directories', which
+  ;; local.el can set. arkiv.org and anything under a directory named
+  ;; "archive" are left out. Recomputed each time the agenda opens, so
+  ;; new files show up without restarting Emacs.
+  (defun my/org-agenda-files-list ()
+    (let ((files
+	   (append
+	    ;; directory-files errors if the directory doesn't exist
+	    ;; (e.g. on a fresh machine)
+	    (when (file-directory-p org-directory)
+	      (directory-files org-directory t "\\.org\\'"))
+	    (mapcan (lambda (dir)
+		      (when (file-directory-p dir)
+			(directory-files-recursively dir "\\.org\\'")))
+		    (bound-and-true-p my/org-agenda-extra-directories)))))
+      (delete-dups
+       (seq-remove
+	(lambda (f)
+	  (or (string= (file-name-nondirectory f) "arkiv.org")
+	      (member "archive" (split-string (file-name-directory f) "/" t))))
+	;; file-truename normalizes e.g. "C:/" vs "c:/" so the same
+	;; file found two ways isn't listed twice.
+	(mapcar #'file-truename files)))))
+
+  (defun my/org-agenda-refresh-files (&rest _)
+    (setq org-agenda-files (my/org-agenda-files-list)))
+
+  (my/org-agenda-refresh-files)
+  (advice-add 'org-agenda :before #'my/org-agenda-refresh-files)
+
+  ;; local.el can add machine-specific views via
+  ;; `my/org-agenda-extra-commands'.
   (setq org-agenda-custom-commands
-	'(("w" "Week agenda"
-	   ((agenda ""
-		    ((org-agenda-span 'week)))))
-	  ("k" "Month agenda"
-	   ((agenda ""
-		    ((org-agenda-span 'month)))))))
+	(append
+	 '(("w" "Week agenda"
+	    ((agenda ""
+		     ((org-agenda-span 'week)))))
+	   ("k" "Month agenda"
+	    ((agenda ""
+		     ((org-agenda-span 'month))))))
+	 (bound-and-true-p my/org-agenda-extra-commands)))
 
   ;; Date heading settings
   (custom-set-faces
