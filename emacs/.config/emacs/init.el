@@ -783,12 +783,12 @@ own selection behavior (`thrifty' deliberately doesn't select)."
 ;; fall back to the default instead of aborting startup.
 (defun my/restore-or-default-theme ()
   (unless (boundp 'my-chosen-theme)
-    (setq my-chosen-theme "modus-operandi-tinted"))
+    (setq my-chosen-theme "standard-dark"))
   (unless (my/safely "saved theme"
 	    (my/enable-theme my-chosen-theme)
 	    t)
     (my/safely "fallback theme"
-      (my/enable-theme "modus-operandi-tinted"))))
+      (my/enable-theme "standard-dark"))))
 
 (add-hook 'after-init-hook #'my/restore-or-default-theme)
 
@@ -841,12 +841,7 @@ own selection behavior (`thrifty' deliberately doesn't select)."
 (setq-default cursor-in-non-selected-windows nil)
 (setq highlight-nonselected-windows nil)
 
-(use-package modus-themes)
-
-(use-package foxglove-themes
-  ;; NOTE: vc is only built into use-package starting emacs 30, so eariler
-  ;; versions will have to use a different method.
-  :vc (:url "https://gitlab.com/vegasharmon/foxglove-themes" :rev :newest))
+(use-package standard-themes)
 
 ;; Enable hl-line-mode in file buffers,
 ;; but exclude certain unwanted modes
