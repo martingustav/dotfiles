@@ -450,7 +450,6 @@ needed to trigger automatic refresh before calling `package-install'."
   :bind
   ("C-c g" . magit-status)
   :config
-  (setq magit-git-executable "C:/Program Files/Git/mingw64/bin/git.exe") ; skips the cmd\git.exe wrapper
   (setq w32-pipe-read-delay 0
 	w32-pipe-buffer-size (* 64 1024)))
 
