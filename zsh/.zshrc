@@ -1,3 +1,5 @@
+unset SSH_ASKPASS SSH_ASKPASS_REQUIRE
+
 # Load modules
 zmodload zsh/complist
 autoload -U compinit && compinit
@@ -129,6 +131,3 @@ alias apt-up="sudo apt update && sudo apt upgrade -y"
 alias dnf-up="sudo dnf upgrade -y"
 alias fp-up="flatpak update -y"
 alias all-up="sudo dnf upgrade -y && flatpak update -y"
-
-# Remember SSH key password
-eval $(keychain --eval --quiet)
