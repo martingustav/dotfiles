@@ -264,6 +264,12 @@ needed to trigger automatic refresh before calling `package-install'."
 		    "/usr/share/info"))
       (add-to-list 'Info-directory-list path))))
 
+;; Ensure Emacs is started in the user's home directory
+(add-hook 'emacs-startup-hook
+	  (lambda ()
+	    (with-current-buffer (get-scratch-buffer-create)
+	      (setq default-directory (expand-file-name "~/")))))
+
 ;;; General Behavior
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
