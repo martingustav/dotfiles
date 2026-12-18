@@ -340,6 +340,22 @@ needed to trigger automatic refresh before calling `package-install'."
 ;; Spell checking
 (use-package ispell
   :ensure nil
+  :init
+  ;; Use the patched dictionaries kept next to init.el in dotfiles
+  ;; (hunspell/README.md explains the patch: ' added to WORDCHARS so
+  ;; "doesn't" is one word). `file-truename' follows the init.el
+  ;; symlink back into the dotfiles repo. DICPATH tells hunspell where
+  ;; to find them; the alist tells Emacs where the .aff files are, so it
+  ;; derives the same word characters. Same setup on every machine;
+  ;; only the hunspell program itself needs to be installed.
+  (let ((dir (expand-file-name
+	      "hunspell" (file-name-directory (file-truename user-init-file)))))
+    (when (file-directory-p dir)
+      (setenv "DICPATH" dir)
+      (setq ispell-hunspell-dict-paths-alist
+	    (mapcar (lambda (lang)
+		      (list lang (expand-file-name (concat lang ".aff") dir)))
+		    '("sv_SE" "en_US")))))
   :custom
   (ispell-program-name "hunspell")
   (ispell-dictionary "sv_SE,en_US")
