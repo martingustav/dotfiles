@@ -895,7 +895,6 @@ own selection behavior (`thrifty' deliberately doesn't select)."
   ;; given machine, e.g. a work-only notes folder.
   (setq org-directory (or (bound-and-true-p my/work-org-directory)
 			  "~/notes/org")
-	org-archive-location (concat org-directory "/arkiv.org::")
 	;; local.el can set `my/org-todo-keywords' to override these.
 	org-todo-keywords (or (bound-and-true-p my/org-todo-keywords)
 			      '((sequence "TODO" "|" "DONE")))
@@ -918,7 +917,6 @@ own selection behavior (`thrifty' deliberately doesn't select)."
 	(or (bound-and-true-p my/org-refile-targets)
 	    '(("todo.org"           :maxlevel . 2)
 	      ("rep.org"            :maxlevel . 1)
-	      ("arkiv.org"          :level    . 0)
 	      ("media_arkiv.org"    :maxlevel . 1)
 	      ("varia.org"          :maxlevel . 1)
 	      ("kalender.org"       :level    . 0)))
@@ -961,11 +959,12 @@ own selection behavior (`thrifty' deliberately doesn't select)."
 	  "------------")
 	org-agenda-current-time-string "← now")
 
-  ;; Agenda files: every .org file in org-directory, plus (recursively)
-  ;; every .org file in `my/org-agenda-extra-directories', which
-  ;; local.el can set. arkiv.org and anything under a directory named
-  ;; "archive" are left out. Recomputed each time the agenda opens, so
-  ;; new files show up without restarting Emacs.
+  ;; Agenda files: every .org file in org-directory, plus
+  ;; (recursively) every .org file in
+  ;; `my/org-agenda-extra-directories', which local.el can
+  ;; set. Anything under a directory named "archive" are left
+  ;; out. Recomputed each time the agenda opens, so new files show up
+  ;; without restarting Emacs.
   (defun my/org-agenda-files-list ()
     (let ((files
 	   (append
@@ -980,10 +979,7 @@ own selection behavior (`thrifty' deliberately doesn't select)."
       (delete-dups
        (seq-remove
 	(lambda (f)
-	  (or (string= (file-name-nondirectory f) "arkiv.org")
-	      (member "archive" (split-string (file-name-directory f) "/" t))))
-	;; file-truename normalizes e.g. "C:/" vs "c:/" so the same
-	;; file found two ways isn't listed twice.
+	  (member "archive" (split-string (file-name-directory f) "/" t)))
 	(mapcar #'file-truename files)))))
 
   (defun my/org-agenda-refresh-files (&rest _)
