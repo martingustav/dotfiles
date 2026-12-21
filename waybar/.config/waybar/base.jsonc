@@ -22,7 +22,8 @@
     },
 
     "niri/window":{
-	"format": "{title:.40}"
+	"format": "{title:.40}",
+	"tooltip": false
     },
 
     "modules-right":[
@@ -52,6 +53,7 @@
     },
 
     "clock":{
-	"format":"{:%a, %b %d %H:%M}"
+	"format":"{:%a, %b %d %H:%M}",
+	"tooltip": false
     }
 }
