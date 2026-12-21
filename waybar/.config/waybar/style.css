@@ -1,6 +1,6 @@
 window#waybar {
-    background-color: rgba(16, 16, 16, 0.85); /* Semi-transparent dark blue/grey */
-    color: #D3C6AA;                           /* Default text/icon color */
+    background-color: rgba(16, 16, 16, 0.7);
+    color: #D3C6AA;
     font-family: "Gallant Raster Term", monospace;
     font-size: 17px;
 }
