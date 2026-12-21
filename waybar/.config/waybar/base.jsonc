@@ -10,6 +10,12 @@
 	"niri/window"
     ],
 
+    "custom/separator": {
+	"format": "/",
+	"interval": "once",
+	"tooltip": false
+    },
+
     "niri/workspaces": {
 	"format": "{index}",
 	"all-outputs": false
@@ -21,7 +27,9 @@
 
     "modules-right":[
 	"tray",
+	"custom/separator",
 	"battery",
+	"custom/separator",
 	"clock"
     ],
 
