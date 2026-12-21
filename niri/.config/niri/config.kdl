@@ -178,9 +178,9 @@ hotkey-overlay {
 binds {
         Mod+Shift+7 { show-hotkey-overlay; }
 
-        Mod+T hotkey-overlay-title="Open a Terminal: foot" { spawn "foot"; }
-        Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
-        Mod+M hotkey-overlay-title="Run Application: Emacs (Client)" { spawn-sh "emacsclient -c -n"; }
+        Mod+T hotkey-overlay-title="Open Terminal: foot" { spawn "foot"; }
+        Mod+D hotkey-overlay-title="Run Application: fuzzel" { spawn "fuzzel"; }
+        Mod+M hotkey-overlay-title="Open Editor: Emacs (Client)" { spawn-sh "emacsclient -c -n"; }
         Mod+C hotkey-overlay-title="Run Application: Org capture" { spawn-sh "emacsclient -e '(prot-window-popup-org-capture)'"; }
         Mod+A hotkey-overlay-title="Run Application: Org agenda" { spawn-sh "emacsclient -e '(prot-window-popup-org-agenda)'"; }
         Mod+Shift+N hotkey-overlay-title="Run Application: qutebrowser" { spawn-sh "qutebrowser"; }
