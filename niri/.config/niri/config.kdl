@@ -182,6 +182,7 @@ binds {
         Mod+Shift+N hotkey-overlay-title="Run Application: qutebrowser" { spawn-sh "qutebrowser"; }
         Mod+N hotkey-overlay-title="Run Application: Firefox" { spawn-sh "firefox"; }
         Mod+Alt+V hotkey-overlay-title="Show clipboard history" { spawn-sh "cliphist list | fuzzel --dmenu --with-nth 2 | cliphist decode | wl-copy"; }
+        Mod+P hotkey-overlay-title="Open Power Menu" { spawn-sh "~/.config/fuzzel/fuzzel-powermenu"; }
 
         Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 
