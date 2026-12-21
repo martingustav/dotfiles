@@ -49,3 +49,13 @@ window#waybar {
     color: #ffffff;
     margin-right: 6px;
 }
+
+#battery.low {
+    background: #fcba03;
+    color: #212121;
+}
+
+#battery.critical {
+    background: #db0000;
+    color: #212121;
+}

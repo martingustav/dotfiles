@@ -39,7 +39,16 @@
     },
 
     "battery":{
-	"format":"/  bat {capacity}%  /"
+	"interval": 60,
+	"format":"bat {capacity}%",
+	"states":{
+	    "low": 30,
+	    "critical": 10
+	},
+	"events": {
+	    "on-discharging-low": "notify-send -u normal 'Low Battery'",
+	    "on-discharging-critical": "notify-send -u critical 'Very Low Battery'"
+	},
     },
 
     "clock":{
