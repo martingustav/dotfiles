@@ -758,7 +758,7 @@ own selection behavior (`thrifty' deliberately doesn't select)."
 		 (cond
 		  ((eq system-type 'windows-nt)
 		   (cond
-		    ((find-font (font-spec :name "Noto Sans Mono")) "Noto Sans Mono")
+		    ((find-font (font-spec :name "Liberation Mono")) "Liberation Mono")
 		    ((find-font (font-spec :name "Cascadia Code")) "Cascadia Code")
 		    (t "Courier New")))
 		  (t "monospace")))
@@ -766,16 +766,16 @@ own selection behavior (`thrifty' deliberately doesn't select)."
 		 (cond
 		  ((eq system-type 'windows-nt)
 		   (cond
-		    ((find-font (font-spec :name "Noto Sans")) "Noto Sans")
+		    ((find-font (font-spec :name "Liberation Sans")) "Liberation Sans")
 		    ((find-font (font-spec :name "Segoe UI")) "Segoe UI")
 		    (t "Arial")))
 		  (t "sans"))))
 	    (set-face-attribute 'default nil
-				:family mono-spaced-font :height 115)
+				:family mono-spaced-font :height 120)
 	    (set-face-attribute 'fixed-pitch nil
-				:family mono-spaced-font :height 1.15)
+				:family mono-spaced-font :height 1.2)
 	    (set-face-attribute 'variable-pitch nil
-				:family proportionately-spaced-font :height 1.1)))))))
+				:family proportionately-spaced-font :height 1.2)))))))
 
 (if (daemonp)
     (add-hook 'after-make-frame-functions #'my/setup-fonts)
