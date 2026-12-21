@@ -100,7 +100,7 @@ layout {
 spawn-at-startup "kanshi"
 spawn-at-startup "nm-applet"
 spawn-at-startup "blueman-applet"
-spawn-at-startup "pasystray"
+spawn-sh-at-startup "pasystray --notify=none"
 spawn-at-startup "mako"
 spawn-sh-at-startup "wallshuffle"
 spawn-sh-at-startup "swayidle -w timeout 300 'swaylock -f' timeout 330 'niri msg action power-off-monitors' timeout 900 'systemctl suspend' before-sleep 'swaylock -f'"
