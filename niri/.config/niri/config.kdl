@@ -171,6 +171,10 @@ window-rule {
         }
 }
 
+hotkey-overlay {
+        skip-at-startup
+}
+
 binds {
         Mod+Shift+7 { show-hotkey-overlay; }
 
