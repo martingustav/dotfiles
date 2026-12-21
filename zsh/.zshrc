@@ -31,7 +31,8 @@ HISTFILE="$XDG_CACHE_HOME/zsh_history" # Move histfile to cache
 HISTCONTROL=ignoreboth                 # Consecutive duplicates & commands starting with space are not saved
 
 # Prompt style
-PROMPT="[%F{green}%n%F{reset_color}@%m]%F{#dea5a4}%~%F{reset_color}%# "
+PROMPT="[%B%F{green}%n@%m%f%b]%F{#dea5a4}%~%f%# "
+
 
 # Delete to previous slash,
 # useful for editing paths
