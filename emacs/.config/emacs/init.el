@@ -950,6 +950,7 @@ own selection behavior (`thrifty' deliberately doesn't select)."
 	org-agenda-skip-deadline-if-done t
 	org-agenda-skip-scheduled-if-done t
 	org-agenda-todo-list-sublevels t
+	org-agenda-include-diary t
 
 	;; Time grid settings
 	org-agenda-time-grid
