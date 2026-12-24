@@ -9,7 +9,8 @@ export XDG_DATA_DIRS="$HOME/.local/share/flatpak/exports/share:/var/lib/flatpak/
 export SHELL_SESSIONS_DISABLE=1
 
 # Defaults
-export EDITOR=emacsclient
+export EDITOR='emacsclient -t -a ""'
+export VISUAL="$EDITOR"
 export SUDO_EDITOR=emacsclient
 export TERM=xterm-256color
 export GPG_TTY=$(tty)
