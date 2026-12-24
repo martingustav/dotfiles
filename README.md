@@ -15,8 +15,6 @@ I use KDE Plasma alongside niri.
 - Key remapping daemon: keyd
 - Fonts: Noto Sans Mono & Gallant
 
-![niri setup](niri.png)
-
 # Manual fixes and setup notes
 
 Things that are not captured by the dotfiles themselves and had to be
