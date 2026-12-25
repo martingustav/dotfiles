@@ -117,10 +117,6 @@
 ;; Automatically follow symlinks without prompting
 (setq vc-follow-symlinks t)
 
-;; Auto chmod scripts on save
-(add-hook 'after-save-hook
-	  #'executable-make-buffer-file-executable-if-script-p)
-
 ;; Recenter after save-place restores position
 (advice-add 'save-place-find-file-hook :after
 	    (lambda (&rest _)
