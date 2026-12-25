@@ -11,7 +11,7 @@ export SHELL_SESSIONS_DISABLE=1
 # Defaults
 export EDITOR='emacsclient -t -a ""'
 export VISUAL="$EDITOR"
-export SUDO_EDITOR=emacsclient
+export SUDO_EDITOR="$EDITOR"
 export TERM=xterm-256color
 export GPG_TTY=$(tty)
 
