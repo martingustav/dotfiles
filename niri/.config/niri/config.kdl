@@ -97,6 +97,11 @@ layout {
         }
 }
 
+cursor {
+    xcursor-theme "breeze_cursors"
+    xcursor-size 24
+}
+
 spawn-at-startup "kanshi"
 spawn-at-startup "nm-applet"
 spawn-at-startup "blueman-applet"
