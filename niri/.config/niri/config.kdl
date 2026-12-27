@@ -197,7 +197,7 @@ binds {
         Mod+Shift+7 { show-hotkey-overlay; }
 
         Mod+T hotkey-overlay-title="Open Terminal: foot" { spawn "foot"; }
-        Mod+D hotkey-overlay-title="Run Application: fuzzel" { spawn "fuzzel"; }
+        Mod+E hotkey-overlay-title="Run Application: fuzzel" { spawn "fuzzel"; }
         Mod+M hotkey-overlay-title="Open Editor: Emacs (Client)" { spawn-sh "emacsclient -c -n"; }
         Mod+C hotkey-overlay-title="Run Application: Org capture" { spawn-sh "emacsclient -e '(prot-window-popup-org-capture)'"; }
         Mod+A hotkey-overlay-title="Run Application: Org agenda" { spawn-sh "emacsclient -e '(prot-window-popup-org-agenda)'"; }
@@ -206,6 +206,7 @@ binds {
         Mod+Alt+V hotkey-overlay-title="Show clipboard history" { spawn-sh "cliphist list | fuzzel --dmenu --with-nth 2 | cliphist decode | wl-copy"; }
         Mod+P hotkey-overlay-title="Open Power Menu" { spawn-sh "~/.config/fuzzel/fuzzel-powermenu"; }
         Mod+0 hotkey-overlay-title="Open Quake-like Terminal" { spawn-sh "~/.config/niri/niri_quake.sh"; }
+        Mod+D hotkey-overlay-title="Define Word" { spawn-sh "~/scripts/define"; }
 
         Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 
