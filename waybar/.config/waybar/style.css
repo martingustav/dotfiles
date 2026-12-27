@@ -45,9 +45,14 @@ window#waybar {
   border-color: transparent;
 }
 
-#tray, #tray image {
-    color: #ffffff;
-    margin-right: 6px;
+#tray menu,
+menu {
+  background-color: #2a2e32;
+  color: #fcfcfc;
+}
+
+menu menuitem:hover {
+  background-color: #3daee9;
 }
 
 #battery.low {

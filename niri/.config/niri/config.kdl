@@ -111,6 +111,8 @@ spawn-sh-at-startup "wallshuffle"
 spawn-sh-at-startup "swayidle -w timeout 300 'swaylock -f' timeout 330 'niri msg action power-off-monitors' timeout 900 'systemctl suspend' before-sleep 'swaylock -f'"
 spawn-sh-at-startup "gammastep -O 3500"
 spawn-sh-at-startup "wl-paste --type text --watch cliphist store"
+spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "gtk-theme" "Breeze-Dark"
+spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "color-scheme" "prefer-dark"
 
 // Uncomment this line to ask the clients to omit their client-side decorations if possible.
 // If the client will specifically ask for CSD, the request will be honored.
