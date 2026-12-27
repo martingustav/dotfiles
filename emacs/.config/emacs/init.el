@@ -50,6 +50,19 @@
 ;; Increase large file warning threshold
 (setq large-file-warning-threshold 100000000)
 
+;; Don't run diff-hl on remote files
+(setq diff-hl-disable-on-remote t)
+
+;; Don't run VC on remote files (Magit still works)
+(with-eval-after-load 'tramp
+  (setq vc-ignore-dir-regexp
+	(format "\\(%s\\)\\|\\(%s\\)"
+		vc-ignore-dir-regexp
+		tramp-file-name-regexp)))
+
+;; Skip lock files on remote hosts
+(setq remote-file-name-inhibit-locks t)
+
 ;;; Persistence
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
