@@ -14,3 +14,7 @@ default-timeout=0
 [summary="Low Battery"]
 background-color=#fcba03
 text-color=#000000
+
+[summary="Charging"]
+background-color=#008000
+text-color=#000000
