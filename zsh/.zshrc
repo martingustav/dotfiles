@@ -113,6 +113,7 @@ alias diff='colordiff'
 alias x="exit"
 alias ls='ls -lAhv --group-directories-first --color=always'
 alias python="python3"
+alias caffeinate="systemd-inhibit --what=sleep:idle sleep infinity"
 
 # ssh to raspberry pi
 alias pi="ssh root@192.168.1.48"
