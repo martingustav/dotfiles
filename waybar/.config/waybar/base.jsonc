@@ -40,13 +40,18 @@
     },
 
     "battery":{
-	"interval": 60,
-	"format":"bat {capacity}%",
+	"interval": 30,
+	"format": "bat {capacity}%",
+	"format-charging": "bat {capacity}% 🗲",
 	"states":{
 	    "low": 30,
-	    "critical": 10
+	    "critical": 10,
+	    "full": 100
 	},
 	"events": {
+	    "on-charging-critical": "notify-send -u normal 'Charging'",
+	    "on-charging-low": "notify-send -u normal 'Charging'",
+	    "on-charging-full": "notify-send -u normal 'Charging'",
 	    "on-discharging-low": "notify-send -u normal 'Low Battery'",
 	    "on-discharging-critical": "notify-send -u critical 'Very Low Battery'"
 	},
