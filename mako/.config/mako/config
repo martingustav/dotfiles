@@ -4,6 +4,7 @@ default-timeout=7000
 background-color=#b8b8b8ff
 text-color=#000000
 border-size=1
+height=500
 
 [urgency=critical]
 background-color=#900000
