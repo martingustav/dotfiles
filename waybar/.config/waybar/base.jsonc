@@ -5,7 +5,7 @@
     "height": 25,
     "width": 1000,
 
-    "modules-left":[
+    "modules-left": [
 	"niri/workspaces",
 	"niri/window"
     ],
@@ -39,7 +39,7 @@
 	"icon-size": 20
     },
 
-    "battery":{
+    "battery": {
 	"interval": 30,
 	"format": "bat {capacity}%",
 	"format-charging": "bat {capacity}% 🗲",
@@ -57,7 +57,7 @@
 	},
     },
 
-    "clock":{
+    "clock": {
 	"format": "{:%a, %b %d %H:%M}",
 	"tooltip": false
     }
