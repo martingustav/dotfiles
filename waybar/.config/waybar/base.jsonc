@@ -21,8 +21,12 @@
 	"all-outputs": false
     },
 
-    "niri/window":{
-	"format": "{title:.40}",
+    "niri/window": {
+	"format": "{title}",
+	"expand": true,
+	"rewrite": {
+	    "^(.{50}).+$": "$1…"
+	},
 	"tooltip": false
     },
 
