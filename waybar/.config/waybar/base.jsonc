@@ -39,8 +39,8 @@
     ],
 
     "tray": {
-	"spacing": 10,
-	"icon-size": 20
+	"spacing": 5,
+	"icon-size": 18
     },
 
     "battery": {
